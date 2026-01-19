@@ -1,0 +1,17 @@
+const express = require('express')
+const router = express.Router()
+
+const auth = require('../middleware/auth.middleware')
+const role = require('../middleware/role.middleware')
+
+const budgetRoutes = require('./budget.routes')
+const transactionRoutes = require('./transaction.routes')
+const predictionRoutes = require('./prediction.route')
+
+router.use(auth, role('user'))
+
+router.use('/budget', budgetRoutes)
+router.use('/transaction', transactionRoutes)
+router.use('/prediction', predictionRoutes)
+
+module.exports = router
