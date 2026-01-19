@@ -48,3 +48,6 @@ build/
 # ======================
 logs/
 *.log
+
+# ML models
+ml_service/models/*.pkl
