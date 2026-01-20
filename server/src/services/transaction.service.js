@@ -114,8 +114,9 @@ exports.softDeleteTransaction = async (id, userId) => {
 
     return transaction
 }
+
 exports.getMonthlyExpenseAggregation = async (userId) => {
-    return await Transaction.aggregate([
+    return Transaction.aggregate([
         {
             $match: {
                 user: new mongoose.Types.ObjectId(userId),
@@ -129,7 +130,7 @@ exports.getMonthlyExpenseAggregation = async (userId) => {
                     year: { $year: '$date' },
                     month: { $month: '$date' }
                 },
-                total_expense: { $sum: '$amount' }
+                total: { $sum: '$amount' }
             }
         },
         {
@@ -142,20 +143,15 @@ exports.getMonthlyExpenseAggregation = async (userId) => {
             $project: {
                 _id: 0,
                 month: {
-                    $concat: [
-                        { $toString: '$_id.year' },
-                        '-',
-                        {
-                            $cond: [
-                                { $lt: ['$_id.month', 10] },
-                                { $concat: ['0', { $toString: '$_id.month' }] },
-                                { $toString: '$_id.month' }
-                            ]
-                        }
-                    ]
+                    $dateFromParts: {
+                        year: '$_id.year',
+                        month: '$_id.month',
+                        day: 1
+                    }
                 },
-                total_expense: 1
+                total: 1
             }
         }
     ])
 }
+

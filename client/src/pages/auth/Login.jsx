@@ -37,6 +37,7 @@ const Login = () => {
       }
 
       localStorage.setItem('accessToken', res.accessToken)
+      localStorage.setItem('role', res.user.role)
       // localStorage.setItem('refreshToken', res.refreshToken)
 
       login(res.user, res.accessToken)
