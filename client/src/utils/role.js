@@ -1,5 +1,5 @@
 export const getBasePath = () => {
     const role = localStorage.getItem('role')
-    console.log(role)
+    if (!role) throw new Error('Role not found')
     return role === 'admin' ? '/admin' : '/user'
 }

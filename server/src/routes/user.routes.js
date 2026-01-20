@@ -7,11 +7,13 @@ const role = require('../middleware/role.middleware')
 const budgetRoutes = require('./budget.routes')
 const transactionRoutes = require('./transaction.routes')
 const predictionRoutes = require('./prediction.route')
+const dashboardRoutes = require('./dashboard.routes')
 
 router.use(auth, role('user'))
 
 router.use('/budget', budgetRoutes)
 router.use('/transaction', transactionRoutes)
 router.use('/prediction', predictionRoutes)
+router.use('/budget-status', dashboardRoutes)
 
 module.exports = router
