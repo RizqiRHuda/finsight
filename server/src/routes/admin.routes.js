@@ -14,6 +14,6 @@ router.use(auth, role('admin'))
 router.use('/transaction', transactionRoutes)
 router.use('/budget', budgetRoutes)
 router.use('/prediction', predictionRoutes)
-router.use('/budget-status', dashboardRoutes)
+router.use('/dashboard', dashboardRoutes)
 
 module.exports = router

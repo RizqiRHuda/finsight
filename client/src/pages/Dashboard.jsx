@@ -1,11 +1,20 @@
+import { useState } from "react"
 import StatCard from '../components/dashboard/StatCard'
 import AnalyticsCard from '../components/dashboard/AnalyticsCard'
 import Blueprint from '../components/dashboard/Blueprint'
 import BudgetProgress from '../components/dashboard/BudgetProgress'
 import { useDashboard } from '../hooks/useDashboard'
+import ExpenseByCategory from '../components/dashboard/ExpenseByCategory'
+import MonthYearPicker from "../components/dashboard/MonthYearPicker"
+import ExpenseTrendChart from "../components/dashboard/ExpenseTrendChart"
 
 const Dashboard = () => {
   const { loading, summary, budgetPercentage, budgetStatusLabel } = useDashboard()
+
+  // 🔹 State filter bulan & tahun
+  const today = new Date()
+  const [month, setMonth] = useState(today.getMonth() + 1)
+  const [year, setYear] = useState(today.getFullYear())
 
   if (loading) {
     return (
@@ -26,6 +35,7 @@ const Dashboard = () => {
           Personal finance overview & predictive insights
         </p>
       </div>
+
 
       {/* Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -60,15 +70,36 @@ const Dashboard = () => {
       </div>
 
       {/* Analytics */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <AnalyticsCard title="Expense by Category">
-          <Blueprint label="Pie Chart" />
+      <div className="grid grid-cols-1 lg:grid-cols-[3fr_4fr] gap-6">
+        {/* Expense by Category */}
+        <AnalyticsCard title="Expense by Category" className="h-full">
+          <div className="flex justify-end mb-4">
+            <MonthYearPicker
+              month={month}
+              year={year}
+              onMonthChange={setMonth}
+              onYearChange={setYear}
+            />
+          </div>
+
+          <Blueprint label="Pie Chart">
+            <div className="h-[350px]">
+              <ExpenseByCategory month={month} year={year} />
+            </div>
+          </Blueprint>
         </AnalyticsCard>
 
-        <AnalyticsCard title="Daily / Monthly Trend">
-          <Blueprint label="Line Chart" />
+        {/* Daily / Monthly Trend */}
+        <AnalyticsCard title="Daily / Monthly Trend" className="h-full">
+          <Blueprint label="Line Chart">
+            <div className="h-[350px]">
+              <ExpenseTrendChart month={month} year={year} />
+            </div>
+          </Blueprint>
         </AnalyticsCard>
+      </div>
 
+      <div className="">
         <AnalyticsCard title="ML Expense Prediction">
           <Blueprint label="Next Month Forecast" />
         </AnalyticsCard>

@@ -55,6 +55,88 @@ const getBudgetStatusByMonth = async (userId, month, year) => {
     return results
 }
 
+const getExpenseByCategory = async ({ userId, month, year }) => {
+    const startDate = new Date(year, month - 1, 1)
+    const endDate = new Date(year, month, 1)
+
+    const userObjectId = new mongoose.Types.ObjectId(userId)
+
+    return Transaction.aggregate([
+        {
+            $match: {
+                user: userObjectId,   // ✅ ObjectId
+                type: "expense",
+                isDeleted: false,
+                date: {
+                    $gte: startDate,
+                    $lt: endDate,
+                },
+            },
+        },
+        {
+            $group: {
+                _id: "$category",
+                total: { $sum: "$amount" },
+            },
+        },
+        {
+            $project: {
+                _id: 0,
+                id: "$_id",
+                value: "$total",
+                label: "$_id",
+            },
+        },
+    ])
+}
+
+const getExpenseTrend = async ({ userId, type, month, year }) => {
+    let match = {
+        user: new mongoose.Types.ObjectId(userId),
+        type: "expense",
+        isDeleted: false
+    }
+
+    let group = {}
+    let sort = {}
+
+    if (type === "daily") {
+        const startDate = new Date(year, month - 1, 1)
+        const endDate = new Date(year, month, 1)
+
+        match.date = { $gte: startDate, $lt: endDate }
+
+        group = {
+            _id: { day: { $dayOfMonth: "$date" } },
+            total: { $sum: "$amount" }
+        }
+
+        sort = { "_id.day": 1 }
+    }
+
+    if (type === "monthly") {
+        const startDate = new Date(year, 0, 1)
+        const endDate = new Date(year + 1, 0, 1)
+
+        match.date = { $gte: startDate, $lt: endDate }
+
+        group = {
+            _id: { month: { $month: "$date" } },
+            total: { $sum: "$amount" }
+        }
+
+        sort = { "_id.month": 1 }
+    }
+
+    return Transaction.aggregate([
+        { $match: match },
+        { $group: group },
+        { $sort: sort }
+    ])
+}
+
 module.exports = {
-    getBudgetStatusByMonth
+    getBudgetStatusByMonth,
+    getExpenseByCategory,
+    getExpenseTrend
 }

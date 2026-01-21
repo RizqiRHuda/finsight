@@ -1,9 +1,19 @@
+import { User } from 'lucide-react'
+
 const Avatar = () => {
   return (
-    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-gray-700 to-gray-900 border border-gray-700 flex items-center justify-center">
-      <span className="text-xs font-semibold text-gray-300">
-        U
-      </span>
+    <div className="group relative">
+      <div
+        className="flex h-9 w-9 items-center justify-center rounded-full
+        bg-gradient-to-br from-emerald-500/90 to-emerald-700/90
+        border border-emerald-400/30
+        shadow-sm
+        transition
+        group-hover:scale-105
+        group-hover:shadow-emerald-500/20"
+      >
+        <User className="h-4 w-4 text-white opacity-90" />
+      </div>
     </div>
   )
 }
