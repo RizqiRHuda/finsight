@@ -143,15 +143,21 @@ exports.getMonthlyExpenseAggregation = async (userId) => {
             $project: {
                 _id: 0,
                 month: {
-                    $dateFromParts: {
-                        year: '$_id.year',
-                        month: '$_id.month',
-                        day: 1
+                    $dateToString: {
+                        format: "%Y-%m",
+                        date: {
+                            $dateFromParts: {
+                                year: '$_id.year',
+                                month: '$_id.month',
+                                day: 1
+                            }
+                        }
                     }
                 },
                 total: 1
             }
         }
+
     ])
 }
 

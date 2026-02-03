@@ -7,6 +7,7 @@ import { useDashboard } from '../hooks/useDashboard'
 import ExpenseByCategory from '../components/dashboard/ExpenseByCategory'
 import MonthYearPicker from "../components/dashboard/MonthYearPicker"
 import ExpenseTrendChart from "../components/dashboard/ExpenseTrendChart"
+import ExpensePredictionChart from "../components/dashboard/ExpensePredictionChart"
 
 const Dashboard = () => {
   const { loading, summary, budgetPercentage, budgetStatusLabel } = useDashboard()
@@ -15,6 +16,7 @@ const Dashboard = () => {
   const today = new Date()
   const [month, setMonth] = useState(today.getMonth() + 1)
   const [year, setYear] = useState(today.getFullYear())
+  const [type, setType] = useState("daily")
 
   if (loading) {
     return (
@@ -89,19 +91,32 @@ const Dashboard = () => {
           </Blueprint>
         </AnalyticsCard>
 
-        {/* Daily / Monthly Trend */}
-        <AnalyticsCard title="Daily / Monthly Trend" className="h-full">
-          <Blueprint label="Line Chart">
-            <div className="h-[350px]">
-              <ExpenseTrendChart month={month} year={year} />
-            </div>
+
+        <AnalyticsCard title="ML Expense Prediction">
+          <Blueprint label="Next Month Forecast" height={340}>
+            <ExpensePredictionChart />
           </Blueprint>
         </AnalyticsCard>
+
+
       </div>
 
-      <div className="">
-        <AnalyticsCard title="ML Expense Prediction">
-          <Blueprint label="Next Month Forecast" />
+      <div>
+        <AnalyticsCard title="Daily / Monthly Trend" className="h-full">
+          <div className="flex justify-end mb-4">
+            <MonthYearPicker
+              month={month}
+              year={year}
+              onMonthChange={setMonth}
+              onYearChange={setYear}
+              showMonth={type === "daily"}
+            />
+          </div>
+          <Blueprint label="Line Chart">
+            <div className="h-[350px]">
+              <ExpenseTrendChart month={month} year={year} type={type} onTypeChange={setType} />
+            </div>
+          </Blueprint>
         </AnalyticsCard>
       </div>
     </div>

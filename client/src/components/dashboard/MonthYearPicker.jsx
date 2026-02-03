@@ -1,6 +1,7 @@
-const MonthYearPicker = ({ month, year, onMonthChange, onYearChange }) => {
+const MonthYearPicker = ({ month, year, onMonthChange, onYearChange, showMonth = true }) => {
   return (
     <div className="flex gap-3">
+      {showMonth && (
       <select
         value={month}
         onChange={(e) => onMonthChange(Number(e.target.value))}
@@ -12,7 +13,7 @@ const MonthYearPicker = ({ month, year, onMonthChange, onYearChange }) => {
           </option>
         ))}
       </select>
-
+      )}
       <select
         value={year}
         onChange={(e) => onYearChange(Number(e.target.value))}

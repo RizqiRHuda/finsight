@@ -1,11 +1,16 @@
 const AnalyticsCard = ({ title, children }) => {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5 shadow-sm flex flex-col h-full">
-      <h4 className="text-sm font-semibold text-gray-700 mb-3">
-        {title}
-      </h4>
+    <div className="relative bg-white rounded-2xl border border-gray-200 shadow-sm flex flex-col">
 
-      <div className="flex-1">
+      {/* Header */}
+      <div className="px-5 pt-5 pb-3">
+        <h4 className="text-sm font-semibold text-gray-700">
+          {title}
+        </h4>
+      </div>
+
+      {/* Content */}
+      <div className="px-5 pb-5 flex-1">
         {children}
       </div>
     </div>

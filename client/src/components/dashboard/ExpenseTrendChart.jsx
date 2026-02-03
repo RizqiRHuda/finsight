@@ -1,22 +1,19 @@
 import { ResponsiveLine } from "@nivo/line"
-import { useState } from "react"
 import { useExpenseTrend } from "../../hooks/useExpenseTrend"
 import ExpenseTrendFilter from "./ExpenseTrendFilter"
 
-const ExpenseTrendChart = ({ month, year }) => {
-  const [type, setType] = useState("daily")
+const ExpenseTrendChart = ({ month, year, type, onTypeChange }) => {
   const { data, loading } = useExpenseTrend({ type, month, year })
-
   const isMobile = window.innerWidth < 640
 
   return (
     <div className="w-full h-full flex flex-col gap-2">
-      
+
       {/* Filter */}
       <div className="flex justify-end">
         <ExpenseTrendFilter
           type={type}
-          onTypeChange={setType}
+          onTypeChange={onTypeChange}
         />
       </div>
 
@@ -69,13 +66,10 @@ const ExpenseTrendChart = ({ month, year }) => {
             }}
 
             curve="monotoneX"
-
             enablePoints={!isMobile}
             pointSize={8}
             pointBorderWidth={2}
-
             useMesh
-
             enableGridX={false}
 
             theme={{

@@ -9,9 +9,10 @@ const mlClient = axios.create({
     timeout: 10000
 })
 
-exports.getExpensePrediction = async (history) => {
+exports.getExpensePrediction = async (userId, history) => {
     try {
         const { data } = await mlClient.post('/predict', {
+            user_id: userId,
             history
         })
 
@@ -33,3 +34,4 @@ exports.getExpensePrediction = async (history) => {
         throw err
     }
 }
+
